@@ -3,8 +3,14 @@
 //  update (simulate) -> render (draw) -> repeat, every frame.
 // ============================================================
 
+// Dev mode: open the page with ?dev to get the x1/x10/x100 speed toggle.
+const devSettings = {
+  enabled: new URLSearchParams(location.search).has('dev'),
+  speed: 1,
+};
+
 const state = loadState();
-const offline = applyOfflineEarnings(state);
+const offline = applyOfflineProgress(state);
 
 ui.init(state);
 cityView.init(document.getElementById('city-view'), document.getElementById('city-caption'), state);
@@ -18,10 +24,11 @@ else maybeStartTutorial();
 let lastTime = performance.now();
 
 function frame(now) {
-  // dt = real seconds since last frame. If the tab was hidden, this can be large —
-  // that's fine, tick() handles multiple completed cycles in one go.
-  const dt = Math.min((now - lastTime) / 1000, MAX_OFFLINE_SECONDS);
+  // dt = real seconds since last frame. If the tab was hidden this can be large;
+  // tick() splits it into small fixed steps so nothing gets skipped.
+  const realDt = Math.min((now - lastTime) / 1000, MAX_OFFLINE_SECONDS);
   lastTime = now;
+  const dt = realDt * devSettings.speed;
 
   tick(state, dt);
   ui.update();
@@ -39,5 +46,5 @@ window.addEventListener('beforeunload', () => {
 });
 
 // Handy for poking at the game from the browser console (F12):
-//   game.state.credits = 1e9
-window.game = { state, tick, BUSINESSES, DISTRICTS };
+//   game.state.credits = 1e6
+window.game = { state, tick, BUILDINGS, DISTRICTS };

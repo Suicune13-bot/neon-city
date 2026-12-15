@@ -195,61 +195,118 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 }
 .tagline { margin: 4px 0 0; color: var(--text-dim); }
 
-.buy-toggle { display: flex; align-items: center; gap: 6px; }
-.buy-label { color: var(--text-faint); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; margin-right: 4px; }
-.buy-toggle button { padding: 5px 12px; font-weight: 700; }
-.buy-toggle button.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.district-meta { color: var(--text-dim); font-size: 15px; text-align: right; }
 
-/* ---------------- Business rows ---------------- */
+/* ---------------- Lot cards ---------------- */
 
-.business-list { display: flex; flex-direction: column; gap: 12px; }
-
-.biz {
+.lot-grid {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) 190px;
-  gap: 16px;
-  align-items: center;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.lot {
+  position: relative;
+  min-height: 150px;
   padding: 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--line);
-  transition: border-color 0.2s, opacity 0.2s;
+  display: flex; flex-direction: column; gap: 10px;
+  text-align: left;
+  user-select: none;
+  transition: border-color 0.2s, transform 0.08s, box-shadow 0.2s;
 }
-.biz.managed { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
-.biz.unowned { opacity: 0.7; }
+.lot.just-changed { animation: card-in 0.35s ease-out; }
+@keyframes card-in { from { scale: 0.96; box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 50%, transparent); } }
 
-.biz-icon {
-  position: relative;
-  width: 76px; height: 76px;
-  border-radius: 14px;
+.lot-top { display: flex; gap: 12px; align-items: center; }
+.lot-icon {
+  flex: none;
+  width: 52px; height: 52px;
+  border-radius: 12px;
   display: grid; place-items: center;
-  font-size: 38px;
-  padding: 0;
+  font-size: 28px;
   background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 22%, transparent), rgba(255,255,255,0.03));
-  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
-.biz.idle .biz-icon { animation: pulse 1.6s ease-in-out infinite; }
+.lot-title { min-width: 0; }
+.lot-name { font-size: 19px; font-weight: 700; letter-spacing: 0.02em; }
+.lot-sub { font-size: 14px; color: var(--text-faint); }
+.lot-rev { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; margin-top: auto; }
+
+/* finished building: the whole card is the tap target */
+.lot.built { cursor: pointer; }
+.lot.built:hover { border-color: var(--accent); }
+.lot.built:active { transform: scale(0.985); }
+.lot.built.idle .lot-icon { animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
   50%      { box-shadow: 0 0 16px 2px color-mix(in srgb, var(--accent) 45%, transparent); }
 }
-.owned {
-  position: absolute; bottom: -6px; right: -6px;
-  min-width: 28px; padding: 1px 7px;
-  border-radius: 999px;
-  font-size: 14px; font-weight: 700;
-  background: var(--panel-solid);
-  border: 1px solid var(--accent);
-  color: var(--accent);
+
+/* under construction: hazard-stripe edge, tap to speed up */
+.lot.construction {
+  cursor: pointer;
+  border-color: rgba(255, 199, 107, 0.45);
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 199, 107, 0.07) 0 12px, transparent 12px 24px),
+    rgba(255, 255, 255, 0.02);
 }
+.lot.construction .lot-icon { filter: grayscale(0.7) brightness(0.8); border-color: rgba(255, 199, 107, 0.4); }
+.lot.construction .lot-sub { color: var(--amber); }
+.lot.construction:active { transform: scale(0.985); }
+.lot.construction.waiting { opacity: 0.7; }
+.lot.construction.waiting .lot-sub { color: var(--text-faint); }
+.build-bar { margin-top: auto; }
+.build-bar .fill {
+  background-image: repeating-linear-gradient(-45deg, rgba(0,0,0,0.18) 0 8px, transparent 8px 16px),
+                    linear-gradient(90deg, rgba(255, 199, 107, 0.6), var(--amber));
+  background-size: 22px 22px, 100% 100%;
+  box-shadow: 0 0 14px rgba(255, 199, 107, 0.5);
+  animation: stripes 0.8s linear infinite;
+}
+@keyframes stripes { to { background-position: 22px 0, 0 0; } }
 
-.biz-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-.biz-name { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
-.biz-rev { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* empty lot */
+.lot.empty {
+  align-items: center; justify-content: center;
+  border-style: dashed;
+  border-color: rgba(154, 166, 200, 0.3);
+  background: rgba(0, 0, 0, 0.12);
+}
+.lot-empty-label { color: var(--text-faint); letter-spacing: 0.25em; text-transform: uppercase; font-size: 13px; }
+.build-btn { border-color: var(--accent); color: var(--accent); font-weight: 700; padding: 8px 22px; }
 
-.biz-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 14px; }
-.biz-blurb { color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.biz-milestone { color: var(--magenta); white-space: nowrap; }
+/* buy another lot */
+.lot.lot-buy {
+  align-items: center; justify-content: center; gap: 2px;
+  border-style: dashed;
+  border-color: rgba(255, 199, 107, 0.4);
+  background: rgba(255, 199, 107, 0.04);
+  text-align: center;
+  font-weight: 700;
+}
+.lot.lot-buy[hidden] { display: none; }
+.lot-buy-plus { font-size: 30px; line-height: 1; color: var(--amber); }
+.lot-buy-cost { color: var(--green); font-size: 18px; }
+.lot-buy small { color: var(--text-faint); font-weight: 500; }
+
+.float-text {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -50%;
+  font-weight: 800;
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(255, 199, 107, 0.7);
+  animation: float-up 0.8s ease-out forwards;
+}
+@keyframes float-up { to { opacity: 0; translate: -50% -180%; } }
+
+.coming-soon { grid-column: 1 / -1; text-align: center; padding: 50px 20px; }
+.coming-soon .lock-icon { font-size: 44px; opacity: 0.7; }
+.coming-soon h3 { font-family: var(--font-display); letter-spacing: 0.08em; color: var(--accent); margin: 10px 0 6px; }
+.coming-soon p { color: var(--text-dim); margin: 0; }
 
 /* ---------------- Progress bars ---------------- */
 
@@ -260,7 +317,6 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid var(--line);
   overflow: hidden;
-  cursor: pointer;
 }
 .bar .fill {
   height: 100%;
@@ -275,38 +331,37 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   font-variant-numeric: tabular-nums;
 }
-/* very fast cycles: show a full, shimmering bar instead of a flickering one */
-.biz.fast .bar .fill {
-  background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.18) 0 10px, transparent 10px 20px),
-                    linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent), var(--accent));
-  background-size: 28px 28px, 100% 100%;
-  animation: stripes 0.6s linear infinite;
+
+/* ---------------- Build menu ---------------- */
+
+.build-modal { max-width: 520px; width: calc(100vw - 32px); text-align: left; }
+.build-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; max-height: 60vh; overflow-y: auto; }
+.build-option {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
 }
-@keyframes stripes { to { background-position: 28px 0, 0 0; } }
-.bar.slim { height: 8px; cursor: default; margin-top: 14px; }
+.build-option:hover:not(:disabled) { border-color: var(--green); }
+.build-icon { font-size: 26px; text-align: center; }
+.build-info { display: flex; flex-direction: column; }
+.build-name { font-weight: 700; font-size: 17px; }
+.build-blurb { color: var(--text-faint); font-size: 14px; }
+.build-price { display: flex; flex-direction: column; align-items: flex-end; font-size: 14px; color: var(--text-faint); }
+.build-price b { color: var(--green); font-size: 16px; }
+.build-option.soon { opacity: 0.4; }
+.modal .build-option { margin: 0; color: var(--text); border-color: var(--line); font-weight: 500; padding: 10px 12px; }
+.modal #build-close { border-color: var(--line); color: var(--text-dim); }
 
-/* ---------------- Row actions ---------------- */
+/* ---------------- Dev speed toggle (only with ?dev) ---------------- */
 
-.biz-actions { display: flex; flex-direction: column; gap: 8px; }
-.buy {
-  display: flex; justify-content: space-between; align-items: center;
-  border-color: color-mix(in srgb, var(--green) 40%, transparent);
-  background: color-mix(in srgb, var(--green) 10%, transparent);
-  font-weight: 700;
-}
-.buy:hover:not(:disabled) { border-color: var(--green); background: color-mix(in srgb, var(--green) 18%, transparent); }
-.buy-cost { color: var(--green); font-variant-numeric: tabular-nums; }
-.hire { font-size: 14px; }
-.hire.done { opacity: 1; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-
-/* ---------------- Locked district ---------------- */
-
-.locked { text-align: center; padding: 40px 20px; }
-.locked .lock-icon { font-size: 44px; opacity: 0.7; }
-.locked h3 { font-family: var(--font-display); letter-spacing: 0.08em; color: var(--accent); margin: 10px 0 6px; }
-.locked p { color: var(--text-dim); margin: 0 0 18px; }
-.unlock-btn { font-size: 18px; padding: 10px 22px; border-color: var(--accent); }
-.locked .bar.slim { max-width: 360px; margin: 18px auto 0; }
+.dev-speed { display: flex; align-items: center; gap: 4px; margin-right: 8px; }
+.dev-speed[hidden] { display: none; }
+.dev-speed span { font-size: 11px; letter-spacing: 0.2em; color: var(--red); margin-right: 2px; }
+.dev-speed button { padding: 4px 8px; font-size: 13px; font-weight: 700; }
+.dev-speed button.active { border-color: var(--red); color: var(--red); }
 
 /* ---------------- Side cards ---------------- */
 
@@ -442,8 +497,5 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   .layout { grid-template-columns: 1fr; }
   .topbar { grid-template-columns: 1fr; text-align: center; }
   .brand, .top-actions { justify-content: center; }
-  .biz { grid-template-columns: 64px minmax(0, 1fr); }
-  .biz-icon { width: 64px; height: 64px; font-size: 30px; }
-  .biz-actions { grid-column: 1 / -1; flex-direction: row; }
-  .biz-actions button { flex: 1; }
+  .lot-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 }

@@ -32,6 +32,7 @@
       </div>
 
       <div class="top-actions">
+        <div class="dev-speed" id="dev-speed" hidden></div>
         <button class="ghost" id="guide-btn" title="Replay the guided tour">Guide</button>
         <button class="ghost" id="save-btn" title="Game also autosaves every 5 seconds">Save</button>
         <button class="ghost danger" id="reset-btn">Reset</button>
@@ -42,22 +43,16 @@
     <nav class="tabs" id="district-tabs"></nav>
 
     <main class="layout">
-      <!-- ===== Business list for the active district ===== -->
+      <!-- ===== Lots of the active district ===== -->
       <section class="panel main-panel">
         <div class="panel-head">
           <div>
             <h2 id="district-name">District</h2>
             <p class="tagline" id="district-tagline"></p>
           </div>
-          <div class="buy-toggle" id="buy-toggle">
-            <span class="buy-label">Buy</span>
-            <button data-amount="1">x1</button>
-            <button data-amount="10">x10</button>
-            <button data-amount="100">x100</button>
-            <button data-amount="max">MAX</button>
-          </div>
+          <div class="district-meta" id="district-meta"></div>
         </div>
-        <div id="business-list" class="business-list"></div>
+        <div id="lot-grid" class="lot-grid"></div>
       </section>
 
       <!-- ===== Side column ===== -->
@@ -80,9 +75,9 @@
           <div class="card-kicker">Stats</div>
           <dl class="stats">
             <dt>Lifetime credits</dt><dd id="stat-lifetime">0</dd>
-            <dt>Businesses owned</dt><dd id="stat-owned">0</dd>
-            <dt>Managers hired</dt><dd id="stat-managers">0</dd>
-            <dt>Districts open</dt><dd id="stat-districts">1</dd>
+            <dt>Buildings</dt><dd id="stat-buildings">0</dd>
+            <dt>Lots owned</dt><dd id="stat-lots">0</dd>
+            <dt>Under construction</dt><dd id="stat-building-now">0</dd>
           </dl>
         </div>
 
@@ -98,6 +93,16 @@
       <h3>While you were away…</h3>
       <p id="modal-body"></p>
       <button id="modal-close">Collect</button>
+    </div>
+  </div>
+
+  <!-- Build menu: opens when you press "+ Build" on an empty lot -->
+  <div class="modal-backdrop" id="build-menu" hidden>
+    <div class="modal panel build-modal">
+      <div class="card-kicker">Construction</div>
+      <h3>What should we build here?</h3>
+      <div class="build-list" id="build-list"></div>
+      <button class="ghost" id="build-close">Cancel</button>
     </div>
   </div>
 

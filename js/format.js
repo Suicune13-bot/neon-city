@@ -24,3 +24,8 @@ function formatTime(sec) {
   if (sec < 3600) return Math.floor(sec / 60) + 'm ' + Math.floor(sec % 60) + 's';
   return Math.floor(sec / 3600) + 'h ' + Math.floor((sec % 3600) / 60) + 'm';
 }
+
+/** plural(1, 'lot') -> "1 lot", plural(3, 'lot') -> "3 lots" */
+function plural(n, word) {
+  return `${n} ${word}${n === 1 ? '' : 's'}`;
+}

@@ -32,6 +32,7 @@
       </div>
 
       <div class="top-actions">
+        <button class="ghost" id="guide-btn" title="Replay the guided tour">Guide</button>
         <button class="ghost" id="save-btn" title="Game also autosaves every 5 seconds">Save</button>
         <button class="ghost danger" id="reset-btn">Reset</button>
       </div>
@@ -61,6 +62,13 @@
 
       <!-- ===== Side column ===== -->
       <aside class="side">
+        <!-- Live scene: buildings grow at level breakpoints (js/cityview.js) -->
+        <div class="panel card city-view-card" id="city-view-card">
+          <div class="card-kicker">District view</div>
+          <canvas id="city-view"></canvas>
+          <div class="city-caption" id="city-caption"></div>
+        </div>
+
         <div class="panel card explore">
           <div class="card-kicker">Coming soon</div>
           <h3>Explore the City</h3>
@@ -78,14 +86,6 @@
           </dl>
         </div>
 
-        <div class="panel card tips">
-          <div class="card-kicker">How it works</div>
-          <ul>
-            <li><b>Tap the icon</b> (or the bar) to run a business once.</li>
-            <li><b>Hire a manager</b> and it runs forever, even while you're away.</li>
-            <li>Owning <b>25, 50, 100…</b> of one business doubles its speed.</li>
-          </ul>
-        </div>
       </aside>
     </main>
   </div>
@@ -101,12 +101,31 @@
     </div>
   </div>
 
+  <!-- Guided tour overlay (js/tutorial.js) -->
+  <div class="tutorial" id="tutorial" hidden>
+    <div class="tut-spot"></div>
+    <svg class="tut-arrow" viewBox="0 0 32 44" width="32" height="44" aria-hidden="true">
+      <path d="M16 2 V34 M5 24 L16 40 L27 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <div class="tut-bubble panel">
+      <div class="tut-count card-kicker"></div>
+      <h3></h3>
+      <p></p>
+      <div class="tut-actions">
+        <button class="tut-skip ghost">Skip tour</button>
+        <button class="tut-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Load order matters: each file uses things defined by the ones above it -->
   <script src="js/format.js"></script>
   <script src="js/data.js"></script>
   <script src="js/state.js"></script>
   <script src="js/game.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/cityview.js"></script>
+  <script src="js/tutorial.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

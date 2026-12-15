@@ -7,7 +7,13 @@ const state = loadState();
 const offline = applyOfflineEarnings(state);
 
 ui.init(state);
-if (offline) ui.showWelcomeBack(offline);
+cityView.init(document.getElementById('city-view'), document.getElementById('city-caption'), state);
+tutorial.init(state);
+
+// First visit: run the guided tour (after the welcome-back popup, if there is one)
+const maybeStartTutorial = () => { if (!state.tutorialDone) tutorial.start(); };
+if (offline) ui.showWelcomeBack(offline, maybeStartTutorial);
+else maybeStartTutorial();
 
 let lastTime = performance.now();
 
@@ -19,6 +25,8 @@ function frame(now) {
 
   tick(state, dt);
   ui.update();
+  cityView.draw(Math.min(dt, 0.1)); // cap so animations don't jump after the tab was hidden
+  tutorial.update();
 
   requestAnimationFrame(frame);
 }

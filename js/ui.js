@@ -14,7 +14,10 @@ const ui = {
     this.renderDistrict();
     this.bindStatic();
 
-    events.on('milestone', ({ def, count }) => this.toast(`${def.icon} ${def.name} hit ${count} owned — speed x2!`, 'magenta'));
+    events.on('levelup', ({ def, level, speedUp }) => {
+      if (level === 1) this.toast(`${def.icon} ${def.name} is open for business!`, 'cyan');
+      else this.toast(`${def.icon} ${def.name} reached Level ${level}${speedUp ? ' — speed x2!' : ''}`, 'magenta');
+    });
     events.on('manager', ({ def }) => this.toast(`${def.icon} Manager hired for ${def.name}. It runs itself now.`, 'cyan'));
     events.on('district', ({ district }) => this.toast(`District unlocked: ${district.name}`, 'amber'));
   },
@@ -42,7 +45,13 @@ const ui = {
       location.reload();
     });
 
-    $('#modal-close').addEventListener('click', () => ($('#modal').hidden = true));
+    $('#modal-close').addEventListener('click', () => {
+      $('#modal').hidden = true;
+      if (this.onModalClose) this.onModalClose();
+      this.onModalClose = null;
+    });
+
+    $('#guide-btn').addEventListener('click', () => tutorial.start());
   },
 
   // ---------- District tabs ----------
@@ -102,7 +111,7 @@ const ui = {
         </button>
         <div class="biz-main">
           <div class="biz-top">
-            <span class="biz-name">${def.name}</span>
+            <span class="biz-name">${def.name} <span class="biz-level"></span></span>
             <span class="biz-rev"></span>
           </div>
           <div class="bar"><div class="fill"></div><span class="bar-text"></span></div>
@@ -125,7 +134,7 @@ const ui = {
       list.appendChild(el);
       this.rows.push({
         def, el,
-        owned: $('.owned', el), rev: $('.biz-rev', el), fill: $('.fill', el),
+        owned: $('.owned', el), level: $('.biz-level', el), rev: $('.biz-rev', el), fill: $('.fill', el),
         barText: $('.bar-text', el), milestone: $('.biz-milestone', el),
         buy: $('.buy', el), buyQty: $('.buy-qty', el), buyCost: $('.buy-cost', el),
         hire: $('.hire', el),
@@ -186,8 +195,12 @@ const ui = {
       else if (biz.manager || biz.running) r.barText.textContent = formatTime(Math.max(0, (1 - biz.progress) * ct));
       else r.barText.textContent = 'Tap to run';
 
-      const next = nextMilestone(biz.owned);
-      r.milestone.textContent = next ? `${biz.owned}/${next} → speed x2` : 'Max speed';
+      const lvl = levelOf(biz.owned);
+      r.level.textContent = lvl ? `Lv ${lvl}` : '';
+      const next = nextLevelAt(biz.owned);
+      r.milestone.textContent = next
+        ? `${biz.owned}/${next} → Lv ${lvl + 1}${MILESTONES.includes(next) ? ' · speed x2' : ''}`
+        : 'Max level';
 
       r.buyQty.textContent = `Buy x${qty}`;
       r.buyCost.textContent = formatCredits(cost);
@@ -236,7 +249,8 @@ const ui = {
     setTimeout(() => el.remove(), 3700);
   },
 
-  showWelcomeBack({ seconds, earned }) {
+  showWelcomeBack({ seconds, earned }, onClose) {
+    this.onModalClose = onClose;
     $('#modal-body').innerHTML =
       `Your managers kept the city running for <b>${formatTime(seconds)}</b> and earned <b class="money">${formatCredits(earned)}</b>.`;
     $('#modal').hidden = false;

@@ -17,6 +17,17 @@ function nextMilestone(owned) {
   return MILESTONES.find((t) => t > owned) ?? null;
 }
 
+/** 0 = not owned, 1 = first one bought, then +1 at each LEVELS breakpoint. */
+function levelOf(owned) {
+  let l = 0;
+  for (const t of LEVELS) if (owned >= t) l++;
+  return l;
+}
+
+function nextLevelAt(owned) {
+  return LEVELS.find((t) => t > owned) ?? null;
+}
+
 function cycleTime(def, biz) {
   return def.cycleSeconds / speedMultiplier(biz.owned);
 }
@@ -73,8 +84,11 @@ function buyBusiness(state, id) {
   const before = biz.owned;
   state.credits -= cost;
   biz.owned += n;
-  const hit = MILESTONES.filter((t) => before < t && biz.owned >= t);
-  if (hit.length) events.emit('milestone', { def, count: hit[hit.length - 1] });
+  const level = levelOf(biz.owned);
+  if (level > levelOf(before)) {
+    const speedUp = MILESTONES.some((t) => before < t && biz.owned >= t);
+    events.emit('levelup', { def, level, speedUp });
+  }
   return true;
 }
 

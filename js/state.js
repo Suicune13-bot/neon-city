@@ -12,6 +12,7 @@ function newState() {
     unlocked: { city: true },
     activeDistrict: 'city',
     buyAmount: 1,          // 1 | 10 | 100 | 'max'
+    tutorialDone: false,
     lastSaved: Date.now(),
     businesses: {},
   };

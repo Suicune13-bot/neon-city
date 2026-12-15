@@ -1,6 +1,6 @@
 # Neon City
 
-A cyberpunk idle game. You build up a city's businesses (noodle stands, bars, apartment complexes, casinos), earn **credits**, hire managers to automate everything, and expand out to the Outback and up into orbit. Close the tab, come back later, and your managers will have kept earning.
+A cyberpunk idle game. You build up a city's businesses (noodle stands, bars, apartment complexes, casinos, a back-alley weapons dealer), earn **credits**, hire managers to automate everything, and expand out to the Outback and up into orbit. Close the tab, come back later, and your managers will have kept earning.
 
 The long-term plan is a second layer where you can **walk around inside the city you've built**. That's the unique selling point. Right now it's a "Coming soon" card in the sidebar.
 
@@ -20,11 +20,13 @@ That opens http://localhost:5173 in your browser. Press `Ctrl+C` in the terminal
 
 ### How to play
 
+On your first visit a **guided tour** points out each part of the screen with arrows. You can replay it any time with the **Guide** button.
+
 1. **Buy** a Synth-Noodle Stand.
 2. **Tap its icon** (or its progress bar) to run one cycle. When the bar fills, you get paid.
 3. Keep buying. More units means more credits per cycle.
 4. **Hire a manager** (₡100 for the noodle stand) and that business runs on its own forever, including while the game is closed (up to 8 hours of offline earnings).
-5. Owning **25 / 50 / 100 / 200…** of one business **doubles its speed**. The pink counter on each row shows the next milestone.
+5. Businesses **level up** at **10 / 25 / 50 / 100…** owned (the pink `Lv` badge). Each level makes its building in the **District View** (the live scene on the right) bigger and brighter. From 25 onwards, each level also **doubles its speed**.
 6. Save up **₡250K** to unlock **The Outback**, then **₡50M** for the **Orbital Ring**.
 
 Use `x1 / x10 / x100 / MAX` in the top right to buy in bulk. The game autosaves every 5 seconds to your browser's local storage.
@@ -45,6 +47,8 @@ neon-city/
 │   ├── state.js      ← what gets saved / loaded
 │   ├── game.js       ← the rules: buying, ticking, managers, offline earnings
 │   ├── ui.js         ← draws the state onto the page
+│   ├── cityview.js   ← the animated District View (a <canvas> scene)
+│   ├── tutorial.js   ← the first-time guided tour with arrows
 │   └── main.js       ← boots the game and runs the loop
 ├── assets/           ← your art goes here (logo, icons)
 └── server.js         ← tiny optional dev server for `npm start`
@@ -108,6 +112,19 @@ These tasks are sized so you can do them yourself and learn the codebase as you 
 ### 🎨 Draw the logo
 Save it as **`assets/logo.png`** (square works best, e.g. 256×256). It replaces the "NC" badge automatically, with no code changes.
 
+### 🎨 Draw the buildings for the District View
+Each business is drawn in code for now, and it grows at each level. To swap in your own drawings:
+1. Draw one image per level, for example `bar-1.png` (a tiny dive bar) up to `bar-6.png` (a neon tower). You don't need all six: missing later levels reuse the last one you drew. Transparent PNGs work best, with the building standing on the bottom edge.
+2. Save them in `assets/city/`.
+3. In [js/data.js](js/data.js), add an `art` list to that business:
+   ```js
+   art: ['assets/city/bar-1.png', 'assets/city/bar-2.png', 'assets/city/bar-3.png'],
+   ```
+Refresh, and your art replaces the drawn building. Businesses without `art` keep the drawn version, so you can do them one at a time.
+
+### ✍️ Rewrite the tour
+The tour's text lives in `TUTORIAL_STEPS` at the top of [js/tutorial.js](js/tutorial.js). Each step has a `title`, some `text`, and a `target`: the part of the page the arrow points at.
+
 ### 🎨 Draw business icons
 The icons are emoji placeholders right now. To use your own art:
 1. Save images to `assets/icons/`, e.g. `assets/icons/food-stand.png`.
@@ -133,6 +150,7 @@ Play for 10 minutes. Is anything too slow or too fast? Change the numbers in `da
 
 Roughly in the order they'd make sense:
 
+- [ ] **Weapons shop**: the Back-Alley Arms vendor already earns credits. When the Explore layer arrives, it becomes a real shop where you buy gear for your character
 - [ ] **Upgrades**: one-off purchases like "Neon Signs: Chrome Bar earns x3"
 - [ ] **Prestige / "Rebuild the City"**: reset for a permanent multiplier (the classic idle-game long-term hook)
 - [ ] **Random events**: "Corp raid! Casinos closed for 60s" / "Festival night: food stands x5"

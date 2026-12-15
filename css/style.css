@@ -173,7 +173,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 18px;
   align-items: start;
 }
@@ -328,8 +328,79 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .stats dt { color: var(--text-dim); }
 .stats dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.tips ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-dim); line-height: 1.5; }
-.tips b { color: var(--text); }
+/* ---------------- District view (canvas scene) ---------------- */
+
+.city-view-card { padding: 14px; }
+#city-view {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0b1030;
+}
+.city-caption { margin-top: 8px; font-size: 14px; color: var(--text-dim); text-align: center; }
+
+.biz-level {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 13px;
+  vertical-align: middle;
+  color: var(--magenta);
+  border: 1px solid color-mix(in srgb, var(--magenta) 45%, transparent);
+}
+.biz-level:empty { display: none; }
+
+/* ---------------- Guided tour ---------------- */
+
+.tutorial { position: fixed; inset: 0; z-index: 30; }
+.tutorial[hidden] { display: none; }
+.tutorial.centered { background: rgba(6, 8, 18, 0.7); }
+
+.tut-spot {
+  position: fixed;
+  border-radius: 14px;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 0 9999px rgba(6, 8, 18, 0.7), 0 0 24px rgba(82, 224, 240, 0.6);
+  transition: left 0.3s, top 0.3s, width 0.3s, height 0.3s;
+  pointer-events: none;
+}
+
+.tut-arrow {
+  position: fixed;
+  stroke: var(--magenta);
+  filter: drop-shadow(0 0 6px var(--magenta));
+  animation: arrow-bob 0.9s ease-in-out infinite;
+  pointer-events: none;
+}
+.tut-arrow.up { transform: rotate(180deg); animation-name: arrow-bob-up; }
+@keyframes arrow-bob    { 50% { translate: 0 6px; } }
+@keyframes arrow-bob-up { 50% { translate: 0 -6px; } }
+
+.tut-bubble {
+  z-index: 2;
+  position: fixed;
+  width: min(360px, calc(100vw - 24px));
+  padding: 18px 20px;
+  background: var(--panel-solid);
+  border-color: rgba(255, 111, 207, 0.45);
+  box-shadow: 0 0 30px rgba(255, 111, 207, 0.2), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.tut-bubble.pop { animation: pop 0.25s ease-out; }
+@keyframes pop { from { scale: 0.94; translate: 0 6px; } }
+.tut-bubble h3 {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+}
+.tut-bubble p { margin: 0 0 16px; color: var(--text); line-height: 1.45; font-size: 17px; }
+.tut-actions { display: flex; justify-content: space-between; gap: 10px; }
+.tut-next { border-color: var(--cyan); color: var(--cyan); font-weight: 700; padding: 8px 20px; }
 
 /* ---------------- Toasts + modal ---------------- */
 

@@ -139,11 +139,12 @@ All colours are CSS variables at the top of [style.css](css/style.css) (`--cyan`
 The full, ordered plan is in [CLAUDE.md](CLAUDE.md). In short:
 
 - [x] **Step 1: Foundations:** lots, construction, the build queue, the District View street
-- [ ] Upgrades (the Food Cart becomes a Noodle Stand)
-- [ ] Workers and apartments (buildings run themselves)
+- [ ] Detail pages, upgrades and managers (the Food Cart becomes a Noodle Stand; tap a building to zoom in)
+- [ ] The city map: downtown, residential, industrial, backstreets and outskirts, with a derelict ruin to restore for every building
+- [ ] Workers and apartments
 - [ ] Power: the Street Generator, then the **Mega Wind Farm** in the Outback
 - [ ] Supply chains: Hydro-Farm → ingredients → food; Distillery → booze → Chrome Bar
-- [ ] Interior view: tap a building to see inside
+- [ ] Interior art: see inside every building
 - [ ] Tapering offline earnings, the Warehouse, and the Accountant
 - [ ] Reputation and Heat: Back-Alley Arms, security, raids
 - [ ] Power Station, Holo-Casino, Orbital Ring

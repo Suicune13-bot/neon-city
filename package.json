@@ -1,0 +1,9 @@
+{
+  "name": "neon-city",
+  "version": "0.1.0",
+  "description": "A cyberpunk idle game. Build a city, earn credits, come back later.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

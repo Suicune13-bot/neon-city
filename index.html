@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ===== Top bar: logo + wallet ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <!-- LOGO SLOT: drop your own art at assets/logo.png and it will replace the "NC" mark automatically -->
+        <div class="logo-mark" id="logo-mark">
+          <img src="assets/logo.png" alt="" onerror="this.remove()" />
+          <span>NC</span>
+        </div>
+        <div>
+          <h1>NEON CITY</h1>
+          <p class="sub">idle empire // build 0.1</p>
+        </div>
+      </div>
+
+      <div class="wallet">
+        <div class="wallet-label">Credits</div>
+        <div class="credits" id="credits">0</div>
+        <div class="cps" id="cps">+0 / sec</div>
+      </div>
+
+      <div class="top-actions">
+        <button class="ghost" id="save-btn" title="Game also autosaves every 5 seconds">Save</button>
+        <button class="ghost danger" id="reset-btn">Reset</button>
+      </div>
+    </header>
+
+    <!-- ===== District tabs (City / Outback / Space) ===== -->
+    <nav class="tabs" id="district-tabs"></nav>
+
+    <main class="layout">
+      <!-- ===== Business list for the active district ===== -->
+      <section class="panel main-panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="district-name">District</h2>
+            <p class="tagline" id="district-tagline"></p>
+          </div>
+          <div class="buy-toggle" id="buy-toggle">
+            <span class="buy-label">Buy</span>
+            <button data-amount="1">x1</button>
+            <button data-amount="10">x10</button>
+            <button data-amount="100">x100</button>
+            <button data-amount="max">MAX</button>
+          </div>
+        </div>
+        <div id="business-list" class="business-list"></div>
+      </section>
+
+      <!-- ===== Side column ===== -->
+      <aside class="side">
+        <div class="panel card explore">
+          <div class="card-kicker">Coming soon</div>
+          <h3>Explore the City</h3>
+          <p>Walk the streets of the city you built. Visit your bars, collect from your casinos, take on side jobs.</p>
+          <button disabled>Enter the streets</button>
+        </div>
+
+        <div class="panel card">
+          <div class="card-kicker">Stats</div>
+          <dl class="stats">
+            <dt>Lifetime credits</dt><dd id="stat-lifetime">0</dd>
+            <dt>Businesses owned</dt><dd id="stat-owned">0</dd>
+            <dt>Managers hired</dt><dd id="stat-managers">0</dd>
+            <dt>Districts open</dt><dd id="stat-districts">1</dd>
+          </dl>
+        </div>
+
+        <div class="panel card tips">
+          <div class="card-kicker">How it works</div>
+          <ul>
+            <li><b>Tap the icon</b> (or the bar) to run a business once.</li>
+            <li><b>Hire a manager</b> and it runs forever, even while you're away.</li>
+            <li>Owning <b>25, 50, 100…</b> of one business doubles its speed.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toasts"></div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal panel">
+      <div class="card-kicker">Welcome back</div>
+      <h3>While you were away…</h3>
+      <p id="modal-body"></p>
+      <button id="modal-close">Collect</button>
+    </div>
+  </div>
+
+  <!-- Load order matters: each file uses things defined by the ones above it -->
+  <script src="js/format.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
